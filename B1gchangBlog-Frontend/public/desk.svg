@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="236" viewBox="0 0 360 236" fill="none">
+ <defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".78" fill="#3368ea"/></pattern>
+  <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#adcaff"/></pattern>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(39)"><path stroke="#3466da" stroke-width="1.15" d="M0 0v4"/></pattern>
+  <path id="star" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9Z"/>
+  <path id="key" d="M0 0l9 .8 2-4-9-.8z"/>
+ </defs>
+ <path fill="url(#grid)" opacity=".85" d="M31 39h300v153H31z"/>
+ <g stroke="#2255cd" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M22 188l144-25 182 15-116 46z" fill="url(#dots)" opacity=".45" stroke="none"/>
+  <path d="M32 184l85-16m159 38 52-10M182 220l21 2M25 191l12 1m262-18 31 2" stroke-width="1.2"/>
+  <!-- Compact computer housing, vents and drive -->
+  <path d="M113 155v22l103 11 37-13v-23" fill="#b7ceff"/>
+  <path d="M216 188v-22l37-14v23z" fill="url(#hatch)"/>
+  <path d="M98 44q0-6 6-7l44-12q4-1 11-1l104 7q6 0 6 7l-5 119q0 6-6 8l-39 14-118-12z" fill="#e6efff"/>
+  <path d="M218 51l48-17-5 123q0 4-4 6l-39 13z" fill="#9ebfff" stroke="none"/>
+  <path d="M218 51l48-17-5 123q0 4-4 6l-39 13z" fill="url(#dots)" stroke="none"/>
+  <path d="M227 44l-5 134m-80-145 70 5" stroke-width="1.2"/>
+  <g stroke-width="2.6">
+   <path d="M231 58l-.5 17m5.5-19-.5 17m5.5-18-.5 17m5.5-19-.5 17m5.5-19-.5 17m5.5-19-.5 17m5.5-18-.5 17"/>
+   <path d="M230 145l-.5 13m6-15-.5 13m6-15-.5 13m6-15-.5 13m6-15-.5 13m6-15-.5 13"/>
+  </g>
+  <path d="M97 44q0-8 8-7l108 7q9 1 9 10l-5 118q0 8-8 7L100 168q-7-1-7-8z" fill="#fafcff" stroke-width="2.4"/>
+  <path d="M107 55q0-6 7-5l89 6q7 0 7 8l-2 64q0 7-7 6l-91-8q-6 0-6-6z" fill="#d4e4ff"/>
+  <path d="M108 57l7 8-2 50-8 8m99-65-7 9" stroke-width="1.1"/>
+  <path d="M114 68q0-10 11-10l66 5q11 1 11 12l-2 42q0 10-10 9l-68-6q-11-1-10-11z" fill="#2861ed" stroke-width="2"/>
+  <path d="M115 100l2-32q0-8 9-7l65 5q8 1 8 8l-1 5q-1-7-9-7l-59-4q-9-1-10 8z" fill="#1946ba" stroke="none"/>
+  <path d="M121 78l1-4 5-1" stroke="#89b4ff" stroke-width="2.3"/>
+  <path d="M137 80l10 10-11 8m17 2 16 1" stroke="white" stroke-width="4.7"/>
+  <rect x="105" y="141" rx="2" width="12" height="12" transform="rotate(5 105 141)" fill="#c7ddff"/>
+  <path d="M107 146l6 .6m-6 2 4 .5" stroke-width="1.4"/>
+  <path d="M161 150l43 4" stroke-width="5"/>
+  <path d="M161 149l43 4" stroke="#163892" stroke-width="1.8"/>
+  <path d="M190 162l11 1m-102 0 111 11" stroke="#a0bcfb" stroke-width="2"/>
+  <!-- Small potted succulent -->
+  <path d="M66 143q-11-28-34-25 5 17 34 25M65 141q-25-19-16-44 17 12 16 44M66 143q-6-34 10-49 7 21-10 49M66 142q6-28 26-26-5 21-26 26" fill="#b6d0ff"/>
+  <path d="M66 143q-11-28-34-25 5 17 34 25M66 143q-6-34 10-49 7 21-10 49" fill="url(#hatch)"/>
+  <path d="M52 108l14 35 19-21m-42 3 19 14" stroke-width="1.3"/>
+  <path d="M46 146l6 32q16 8 32-1l3-31" fill="white"/>
+  <path d="M66 151l1 29 16-4 3-29" fill="url(#hatch)" stroke="none"/>
+  <path d="M43 141q22-5 46-1v9q-23 6-46 1z" fill="#e1edff"/>
+  <path d="M44 142q21 5 44-1"/>
+  <!-- Mouse and coiled cord -->
+  <path d="M261 160c48-7 69 6 49 12s-43-8-38 10"/>
+  <path d="M254 195q2-18 20-17 21 1 25 14l-1 6q-10 9-38 4-7-1-6-7" fill="white"/>
+  <path d="M254 195q27 6 44-3l-1 6q-12 8-38 4z" fill="url(#hatch)"/>
+  <path d="M259 184l21 2 5-5m-14-2-2 6" stroke-width="1.4"/>
+  <!-- Keyboard -->
+  <path d="M85 199l27-20 127 13-1 9-27 16-125-14z" fill="#b2ccff"/>
+  <path d="M85 195l27-18 127 13-27 18z" fill="white"/>
+  <path d="M85 195v8l126 14 1-9z" fill="#dfebff"/>
+  <g stroke-width="1.1" fill="#b7d1ff" transform="matrix(1 .02 -.7 1 113 184)">
+    <g id="keys"><use href="#key"/><use href="#key" x="12" y="1"/><use href="#key" x="24" y="2"/><use href="#key" x="36" y="3"/><use href="#key" x="48" y="4"/><use href="#key" x="60" y="5"/><use href="#key" x="72" y="6"/><use href="#key" x="84" y="7"/><use href="#key" x="96" y="8"/></g>
+    <use href="#keys" x="-3" y="5.5"/>
+    <path d="M-7 11l16 1 2-3-16-1zm21 2 52 4 2-3-52-4zm57 5 22 2 2-3-22-2z"/>
+  </g>
+  <g fill="#2962ec" stroke-width="1.2"><use href="#star" x="64" y="54"/><use href="#star" x="314" y="108"/><use href="#star" transform="translate(283 19) scale(.6)"/></g>
+  <path d="M293 51l-7 6 7 6m15-12 7 6-7 6m-5-16-6 20M42 76h6m-3-3v6m244 48h6m-3-3v6M116 17h6m-3-3v6" stroke-width="2.2"/>
+ </g>
+</svg>

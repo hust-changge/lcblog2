@@ -16,6 +16,15 @@ const twikooProxy = {
   }
 }
 
+const proxy = {
+  '/api': {
+    target: 'http://127.0.0.1:18080',
+    changeOrigin: true,
+    rewrite: path => path.replace(/^\/api/, '')
+  },
+  ...twikooProxy
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [vue()],
@@ -24,34 +33,6 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
-  server: {
-    proxy: {
-      // 兼容前台统一使用 /api 前缀：去掉 /api 并转发到后端真实路由
-      '/api': {
-        target: 'http://127.0.0.1:18080',
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, '')
-      },
-
-      // 本地开发把前端请求转发到后端，避免 CORS
-      '/post': {
-        target: 'http://127.0.0.1:18080',
-        changeOrigin: true
-      },
-      '/logs': {
-        target: 'http://127.0.0.1:18080',
-        changeOrigin: true
-      },
-      '/links/list': {
-        target: 'http://127.0.0.1:18080',
-        changeOrigin: true
-      },
-      ...twikooProxy
-    }
-  },
-  preview: {
-    proxy: {
-      ...twikooProxy
-    }
-  }
+  server: { proxy },
+  preview: { proxy }
 })

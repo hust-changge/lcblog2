@@ -1,57 +1,37 @@
-import { createRouter, createWebHistory } from 'vue-router';
-import { resolveScrollBehaviorWithLenis } from '@/plugins/smoothScroll';
+import { createRouter, createWebHistory } from 'vue-router'
+import Home from '../views/Home.vue'
+import Library from '../views/Library.vue'
 
-import Home from '@/views/Home.vue';
-// 非首页页面拆包（首页加载完后再预取，见 Home.vue）
-const About = () => import('@/views/About.vue');
-const Archive = () => import('@/views/Archive.vue');
-const Links = () => import('@/views/Links.vue');
-const FriendsCircle = () => import('@/views/FriendsCircle.vue');
-const Comments = () => import('@/views/Comments.vue');
-const Logs = () => import('@/views/Logs.vue');
-const PostDetail = () => import('@/views/PostDetail.vue');
-const Albums = () => import('@/views/Albums.vue');
-const AlbumDetail = () => import('@/views/AlbumDetail.vue');
-const Talks = () => import('@/views/Talks.vue');
-const TalkDetail = () => import('@/views/TalkDetail.vue');
-
-
-const routes = [
-  { path: '/', name: 'Home', component: Home },
-  { path: '/about', name: 'About', component: About },
-  { path: '/archive', name: 'Archive', component: Archive },
-  { path: '/links', name: 'Links', component: Links },
-  { path: '/fc', name: 'FriendsCircle', component: FriendsCircle },
-  { path: '/comments', name: 'Comments', component: Comments },
-  { path: '/logs', name: 'Logs', component: Logs },
-  { path: '/albums', name: 'Albums', component: Albums },
-  {
-    path: '/albums/:id',
-    name: 'AlbumDetail',
-    component: AlbumDetail
-  },
-  { path: '/talks', name: 'Talks', component: Talks },
-  {
-    path: '/talks/:id',
-    name: 'TalkDetail',
-    component: TalkDetail,
-    props: true
-  },
-  {
-    path: '/posts/:id',
-    name: 'PostDetail',
-    component: PostDetail,
-    props: true // 允许通过 props 接收路由参数
-  }
-
-];
+const Extra = () => import('../views/Extra.vue')
+const pages = [
+  ['/', '首页', Home], ['/archive', '文章', Library], ['/topics', '专栏', Library],
+  ['/projects', '项目', Library], ['/about', '关于'], ['/links', '友链'],
+  ['/talks', '说说'], ['/talks/:id', '说说详情'], ['/albums', '相册'],
+  ['/albums/:id', '相册详情'], ['/comments', '留言'], ['/logs', '更新日志'],
+  ['/posts/:id', '文章详情', () => import('../views/PostDetail.vue')],
+  ['/:pathMatch(.*)*', '页面未找到']
+]
 
 const router = createRouter({
   history: createWebHistory(),
-  routes,
-  scrollBehavior(_to, _from, savedPosition) {
-    return resolveScrollBehaviorWithLenis(savedPosition);
+  routes: [
+    ...pages.map(([path, name, component = Extra]) => ({ path, name, component })),
+    { path: '/fc', redirect: '/talks' }
+  ],
+  scrollBehavior(to, from, saved) {
+    if (saved) return saved
+    if (to.hash && to.path === from.path && /^#section-\d+$/.test(to.hash)) return { el: to.hash, top: 90 }
+    return { top: 0 }
   }
-});
+})
 
-export default router;
+const description = '刘畅的技术博客，记录 Java 后端、AI Agent 开发与个人项目实践。'
+export function metadata(title, desc) {
+  document.title = title === '首页' ? 'BigChang · 刘畅的技术博客' : title + ' · BigChang'
+  document.querySelector('meta[name=description]').content = desc || description
+}
+router.afterEach(to => {
+  metadata(to.name)
+  document.querySelector('link[rel=canonical]').href = 'https://lcaiywh.xyz' + to.path
+})
+export default router

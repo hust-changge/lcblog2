@@ -1,0 +1,15 @@
+[Unit]
+Description=Bigchang Blog
+After=network.target mariadb.service
+Wants=mariadb.service
+[Service]
+User=bigchang
+WorkingDirectory=/var/lib/bigchang
+EnvironmentFile=/etc/bigchang.env
+ExecStart=/usr/bin/java -XX:+UseSerialGC -Xms48m -Xmx216m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -Duser.timezone=Asia/Shanghai -jar /opt/blog/blog.jar --runtime.config.path=/var/lib/bigchang/runtime-config.yml --mybatis.configuration.log-impl=org.apache.ibatis.logging.nologging.NoLoggingImpl
+Restart=on-failure
+RestartSec=10
+PrivateTmp=true
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

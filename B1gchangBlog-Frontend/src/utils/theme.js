@@ -2,7 +2,7 @@ export function setTheme(theme) {
   const selected = theme === 'light' ? 'light' : 'dark';
   document.documentElement.dataset.theme = selected;
   try {
-    localStorage.setItem('b1gchang-theme', selected);
+    localStorage.setItem('bigchang-appearance', selected);
   } catch (_) {
     // Private browsing may block storage; switching still works for this page.
   }
@@ -12,7 +12,7 @@ export function setTheme(theme) {
 export function initTheme() {
   let saved;
   try {
-    saved = localStorage.getItem('b1gchang-theme');
+    saved = localStorage.getItem('bigchang-appearance');
   } catch (_) {}
-  return setTheme(saved === 'light' ? 'light' : 'dark');
+  return setTheme(saved === 'dark' ? 'dark' : 'light');
 }

@@ -1,0 +1,43 @@
+(blog) {
+	encode gzip
+	root * /srv/blog/www
+	handle_path /api/* {
+		reverse_proxy 127.0.0.1:18080
+	}
+	@blogImage {
+		method GET HEAD
+		path_regexp media ^/media/((covers|images|talks)/[0-9]{4}/[0-9]{2}/[0-9]{2}/[a-f0-9-]{36}\.(jpg|png|webp|gif))$
+	}
+	handle @blogImage {
+		rewrite * /{re.media.1}?
+		reverse_proxy https://b1gchangblog-images.oss-cn-shanghai.aliyuncs.com {
+			header_up Host {upstream_hostport}
+			header_up -Cookie
+			header_up -Authorization
+			header_up -Token
+			header_up -X-Oss-*
+			header_down -Content-Disposition
+			header_down -X-Oss-Force-Download
+			header_down X-Content-Type-Options nosniff
+			header_down Content-Security-Policy "default-src 'none'; sandbox"
+		}
+	}
+	handle /media/* {
+		respond 404
+	}
+	redir /admin /admin/ 308
+	handle /admin/* {
+		try_files {path} /admin/index.html
+		file_server
+	}
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}
+lcaiywh.xyz {
+	import blog
+}
+www.lcaiywh.xyz {
+	redir https://lcaiywh.xyz{uri} permanent
+}

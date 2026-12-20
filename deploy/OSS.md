@@ -1,5 +1,7 @@
 # B1gchangBlog 阿里云 OSS 图片配置
 
+当前线上站点使用 Azure、systemd 和 Caddy，配置见 [Azure 部署记录](azure/README.md#oss-图片上传)。下文为其他部署环境的配置参考。
+
 文章封面、正文图片、说说图片和 AI 生成的封面均写入 OSS。单张限制 10MB，支持 PNG/JPG/GIF/WebP；正文图片按钮会把链接插入 Markdown 末尾。
 上传路径：浏览器 → 已登录的博客后端 → OSS。浏览器不会获得 AccessKey，不需要 OSS 上传 CORS 配置。
 纯文字文章仍可在未配置 OSS 时发布；现有图片链接不会被修改或自动迁移。

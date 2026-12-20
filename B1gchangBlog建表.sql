@@ -147,7 +147,7 @@ insert ignore into friend_link_class (id, class_name, class_desc, sort)
 values (1, '默认', '默认分组', 0);
 
 insert ignore into friend_link (id, class_id, name, link, avatar, descr, rss, sort)
-values (1, 1, 'B1gchangBlog', 'http://lingoace-community.xyz/', 'http://lingoace-community.xyz/avatar.svg', '健身、打瓦、打GO', null, 0);
+values (1, 1, 'B1gchangBlog', 'https://lcaiywh.xyz/', 'https://lcaiywh.xyz/avatar.svg', '健身、打瓦、打GO', null, 0);
 
 -- 插入一篇默认欢迎文章
 insert into blog_post (
@@ -157,7 +157,7 @@ insert into blog_post (
 values (
   'fe3410',
   '欢迎来到 B1gchangBlog',
-  '# 欢迎来到 B1gchangBlog\n\n我是 **Big畅**，这里记录我的技术学习与日常生活。\n\n健身、打瓦、打GO。\n\n## Java 全栈\n\nSpring、Redis、MySQL、Kafka、OSS、Vue、CSS、MyBatis。\n\n## AI Agent 开发\n\nRAG、MCP、Harness、多智能体（目前太菜，只知道这么多）。\n\n- GitHub：https://github.com/hust-changge\n- 邮箱：18872617747@163.com\n- 博客：http://lingoace-community.xyz/\n',
+  '# 欢迎来到 B1gchangBlog\n\n我是 **Big畅**，这里记录我的技术学习与日常生活。\n\n健身、打瓦、打GO。\n\n## Java 全栈\n\nSpring、Redis、MySQL、Kafka、OSS、Vue、CSS、MyBatis。\n\n## AI Agent 开发\n\nRAG、MCP、Harness、多智能体（目前太菜，只知道这么多）。\n\n- GitHub：https://github.com/hust-changge\n- 邮箱：18872617747@163.com\n- 博客：https://lcaiywh.xyz/\n',
   '',
   now(),
   now(),

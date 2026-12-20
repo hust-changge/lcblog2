@@ -5,7 +5,7 @@ Big畅的个人博客，记录技术学习与日常生活：**健身、打瓦、
 - 作者：Big畅 / B1gchang
 - GitHub：[hust-changge](https://github.com/hust-changge)
 - 项目仓库：[hust-changge/lcblog2](https://github.com/hust-changge/lcblog2)
-- 博客域名：[lingoace-community.xyz](http://lingoace-community.xyz/)（计划使用；本文不代表已完成公网部署）
+- 博客域名：[lcaiywh.xyz](https://lcaiywh.xyz/)
 - 联系邮箱：18872617747@163.com
 - 建站日期：2026年10月12日
 
