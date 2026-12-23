@@ -330,6 +330,8 @@ Twikoo 需部署自己的评论服务，并在前后台构建环境设置 `VITE_
 
 **未经 [@hust-changge](https://github.com/hust-changge) 事先书面授权，禁止将本人享有著作权的原创代码及修改用于商业目的**，包括销售、收费服务、集成到商业产品及企业内部经营使用。第三方代码沿用各自的许可，已按其他许可授予的权利不受影响。详见[许可条款](LICENSE)。
 
+**No Claude** 适用于上述原创内容。[许可第 2 条](LICENSE)排除 Anthropic、其关联方、代表其行事的人员及为其利益运行的 Claude、Claude Code 等系统。商业授权不豁免该限制。
+
 上游代码继续适用 Apache License 2.0。感谢 [阿叶 Ayeez / Ayeez757](https://github.com/Ayeez757) 提供原项目，原作者署名、许可证和 Git 贡献历史予以保留。
 
 

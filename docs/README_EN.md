@@ -339,7 +339,7 @@ Contributions are welcome, including:
 
 ## License
 
-Commercial use of original contributions owned by @hust-changge requires prior written permission. The upstream code remains under Apache License 2.0. See the [license terms](../LICENSE).
+Commercial use of original contributions owned by @hust-changge requires prior written permission. The upstream code remains under Apache License 2.0. Section 2 excludes Anthropic, its affiliates, persons acting on their behalf and systems such as Claude and Claude Code operating for their benefit. Commercial authorization does not waive this exclusion. See the [license terms](../LICENSE).
 
 ---
 
