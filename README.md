@@ -328,7 +328,9 @@ Twikoo 需部署自己的评论服务，并在前后台构建环境设置 `VITE_
 
 `docs/` 中的历史文档及旧工作流保留了上游上下文，部署时以本 README 和 `deploy/registry/` 为准。
 
-本项目基于 [Apache License 2.0](LICENSE) 开源。感谢 [阿叶 Ayeez / Ayeez757](https://github.com/Ayeez757) 提供原项目，原作者署名、许可证和 Git 贡献历史予以保留。
+**未经 [@hust-changge](https://github.com/hust-changge) 事先书面授权，禁止将本人享有著作权的原创代码及修改用于商业目的**，包括销售、收费服务、集成到商业产品及企业内部经营使用。第三方代码沿用各自的许可，已按其他许可授予的权利不受影响。详见[许可条款](LICENSE)。
+
+上游代码继续适用 Apache License 2.0。感谢 [阿叶 Ayeez / Ayeez757](https://github.com/Ayeez757) 提供原项目，原作者署名、许可证和 Git 贡献历史予以保留。
 
 
 ## 阿里云 OSS 图片上传

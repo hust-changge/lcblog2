@@ -339,7 +339,7 @@ Contributions are welcome, including:
 
 ## License
 
-This project is open-sourced under the [Apache License 2.0](../LICENSE).
+Commercial use of original contributions owned by @hust-changge requires prior written permission. The upstream code remains under Apache License 2.0. See the [license terms](../LICENSE).
 
 ---
 
