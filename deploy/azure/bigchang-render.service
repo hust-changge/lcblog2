@@ -1,0 +1,25 @@
+[Unit]
+Description=BigChang public HTML and feeds
+After=network.target bigchang.service
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/blog/render/current
+Environment=NODE_ENV=production
+Environment=BLOG_CDN=1
+ExecStart=/opt/blog/render/node --max-old-space-size=96 dist-ssr/entry.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=180M
+
+[Install]
+WantedBy=multi-user.target

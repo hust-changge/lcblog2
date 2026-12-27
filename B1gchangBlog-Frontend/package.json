@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:ssr": "vite build --mode edge && vite build --ssr server/entry.js --outDir dist-ssr",
     "preview": "vite preview --port 4173"
   },
   "dependencies": {

@@ -1,0 +1,14 @@
+# Import before handle_path /api/* inside (blog). Remove the old SPA fallback.
+handle /api/post/list {
+	reverse_proxy 127.0.0.1:18083
+}
+handle /api/post/get {
+	reverse_proxy 127.0.0.1:18083
+}
+@blogStatic path /assets/* /avatar.svg /desk.svg /favicon.ico /robots.txt /bigchang-card.png
+handle @blogStatic {
+	file_server
+}
+handle {
+	reverse_proxy 127.0.0.1:18083
+}
