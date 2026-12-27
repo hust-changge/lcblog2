@@ -26,8 +26,10 @@ const proxy = {
 }
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({mode}) => ({
   plugins: [vue()],
+  base: mode === 'edge' ? './' : '/',
+  ssr: { noExternal:[/.*/], format:'esm' },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
@@ -35,4 +37,4 @@ export default defineConfig({
   },
   server: { proxy },
   preview: { proxy }
-})
+}))

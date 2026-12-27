@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick } from 'vue'
+import { computed, ref, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import { ArrowLeft, Link2, BookOpen, PanelRight } from 'lucide-vue-next'
 import MarkdownIt from 'markdown-it'
@@ -11,11 +11,15 @@ import fm from 'front-matter'
 import 'highlight.js/styles/github-dark.css'
 import 'katex/dist/katex.min.css'
 import { fetchPostById } from '../api'
-import { categories, dateOf, bodies } from '../utils/library'
-import { metadata } from '../router'
+import { categories, dateOf, useLibrary } from '../utils/library'
+import { updateHead } from '../router'
+import { displayTitle, isPublic, publicPost } from '../utils/pages.mjs'
+import { seriesFor, seriesPath } from '../utils/series.mjs'
+import { mediaUrl, enhanceMedia } from '../utils/media.mjs'
 import Discussion from '../components/Discussion.vue'
 
-const commentsEnabled = Boolean(import.meta.env.VITE_TWIKOO_URL)
+const { initial, posts, bodies } = useLibrary()
+const related = computed(() => seriesFor(posts.value).filter(s => s.posts.some(p => p.id === post.value?.id)))
 const route = useRoute()
 const post = ref(null)
 const failed = ref(false)
@@ -28,7 +32,9 @@ const content = ref()
 let headings = []
 let timer
 let disposed = false
-const md = new MarkdownIt({
+// SSR uses markdown-it's default escaping and URL checks. Only the browser
+// enables math and syntax highlighting, followed by DOMPurify.
+const md = import.meta.env.SSR ? new MarkdownIt({linkify:true}) : new MarkdownIt({
   linkify:true,
   highlight(text, lang) {
     return lang && hljs.getLanguage(lang) ? hljs.highlight(text,{language:lang}).value : ''
@@ -50,22 +56,27 @@ function onScroll() {
   const section = atEnd ? headings.at(-1) : headings.findLast(el => el.getBoundingClientRect().top <= 126)
   current.value = (section || headings[0])?.id
 }
-async function load() {
-  failed.value = false
-  try {
-    const res = await fetchPostById(encodeURIComponent(route.params.id))
-    if(res.code !== 200 || !res.data || res.data.editing) throw Error()
-    if (disposed) return
-    const p = res.data
-    const source = p.content || ''
-    let text = source
-    try { text = fm(source).body } catch { /* Keep malformed front matter readable. */ }
-    bodies.value[p.id] = text
-    post.value = p
-    metadata(p.title,p.description)
+function render(p) {
+  let text = p.content || ''
+  try { text = fm(text).body } catch { /* Keep malformed front matter readable. */ }
+  bodies.value[p.id] = text
+  post.value = p
+  if (import.meta.env.SSR) {
+    const tokens = md.parse(text, {})
+    if (tokens[0]?.tag === 'h1' && displayTitle(tokens[1]?.content) === p.title) tokens.splice(0,3)
+    tokens.forEach((token,i) => {
+      if (token.type !== 'heading_open' || !/^h[1-4]$/.test(token.tag)) return
+      const id = 'section-' + (toc.value.length + 1)
+      token.attrSet('id', id)
+      toc.value.push({id,title:tokens[i+1].content,depth:Number(token.tag[1])})
+    })
+    html.value = md.renderer.render(tokens,md.options,{})
+  } else {
+    updateHead(route.path,posts.value,p)
     const root = DOMPurify.sanitize(md.render(text), {RETURN_DOM_FRAGMENT:true})
+    enhanceMedia(root)
     const first = root.firstElementChild
-    if (first?.tagName==='H1' && first.textContent.trim()===p.title.trim()) first.remove()
+    if (first?.tagName==='H1' && displayTitle(first.textContent)===p.title) first.remove()
     toc.value = Array.from(root.querySelectorAll('h1,h2,h3,h4'),(el,i)=>{
       el.id = 'section-'+(i+1)
       return {id:el.id,title:el.textContent,depth:Number(el.tagName[1])}
@@ -73,6 +84,19 @@ async function load() {
     const wrapper = document.createElement('div')
     wrapper.append(root)
     html.value = wrapper.innerHTML
+  }
+}
+if (initial.path === route.path && initial.detail) render(initial.detail)
+async function load() {
+  failed.value = false
+  try {
+    if (!post.value) {
+      const id = route.params.id
+      const res = await fetchPostById(encodeURIComponent(id))
+      if (disposed) return
+      if (res.code !== 200 || !isPublic(res.data) || res.data.id !== id) throw Error()
+      render(publicPost(res.data))
+    }
     await nextTick()
     if(!content.value) return
     headings = [...content.value.querySelectorAll('h1,h2,h3,h4')]
@@ -89,7 +113,11 @@ async function load() {
     headings.find(h=>'#'+h.id === route.hash)?.scrollIntoView()
     onScroll()
     window.addEventListener('scroll',onScroll,{passive:true})
-  } catch { failed.value = true }
+  } catch {
+    if (disposed) return
+    failed.value = true
+    updateHead(route.path,posts.value,null,true)
+  }
 }
 onMounted(load)
 onUnmounted(() => {
@@ -113,10 +141,14 @@ function copyLink() { copy(location.href) }
         <p class="alert" v-if="copied" role="status">{{ copied }}</p>
         <h1>{{ post.title }}</h1>
         <div class="tags"><time>{{ dateOf(post) }}</time><RouterLink v-for="tag in categories(post)" :key="tag" :to="{path:'/topics',query:{name:tag}}"># {{ tag }}</RouterLink></div>
-        <img v-if="post.cover" class="cover" :src="post.cover" alt="">
+        <img v-if="post.cover" class="cover" :src="mediaUrl(post.cover)" alt="">
         <details v-if="toc.length" class="mobile-toc"><summary>文章目录</summary><a v-for="h in toc" :key="h.id" :href="'#'+h.id">{{ h.title }}</a></details>
         <div class="prose" ref="content" v-html="html"></div>
-        <Discussion v-if="commentsEnabled"/>
+        <nav v-if="related.length" class="tags" aria-label="所属系列">
+          <span>所属系列</span>
+          <RouterLink v-for="item in related" :key="item.slug" :to="seriesPath(item)">{{ item.title }} →</RouterLink>
+        </nav>
+        <Discussion/>
       </article>
       <aside v-if="toc.length && !reader">
         <strong>文章目录</strong>

@@ -5,6 +5,7 @@ defineProps({ items:Array })
 </script>
 <template>
   <article class="post-row" v-for="p in items" :key="p.id">
+    <slot :post="p"/>
     <div class="post-heading">
       <h3><RouterLink :to="postUrl(p)">{{ p.title }}</RouterLink>
         <span class="badge" v-if="p.pinned"><Pin :size="13"/>置顶</span>

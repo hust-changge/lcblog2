@@ -1,8 +1,9 @@
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue'
 import { Search, X } from 'lucide-vue-next'
-import { posts, loading, indexBodies, indexing, incomplete, bodies, categories, postUrl } from '../utils/library'
+import { useLibrary, categories, postUrl } from '../utils/library'
 import Status from './Status.vue'
+const { posts, loading, indexBodies, indexing, incomplete, bodies } = useLibrary()
 
 const box = ref(null)
 const field = ref(null)

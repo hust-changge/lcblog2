@@ -103,13 +103,31 @@ kbd {font:500 12px Inter;color:var(--muted)}
 .project-name {gap:11px}
 .bolt {color:#dc8221}
 .out {margin-left:auto;color:var(--muted)}
+.play-tag {margin-left:10px;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--accent)}
+.games {margin-top:64px;scroll-margin-top:90px}
+.games h2 {margin-bottom:10px}
+.games-lead {color:var(--muted);margin-bottom:26px}
+.games>.projects {margin-bottom:24px}
 .foot {border-top:1px solid var(--rule);padding:24px 0 32px;gap:22px;color:var(--muted);font-size:13px;margin-top:72px}
 .foot span {margin-right:auto}
 .top {position:fixed;right:18px;bottom:24px;padding:8px;background:var(--paper);border-radius:10px;border:1px solid var(--rule)}
 .page {padding-top:56px}
 .page>h1 {margin-bottom:38px}
 .page>.projects {margin-bottom:24px}
+.project-links {display:flex;flex-wrap:wrap;gap:12px 24px}
+.series {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.series a {padding:18px 20px;background:var(--soft);border-radius:12px}
+.series a:hover {background:var(--wash)}
+.series a>div {display:flex;align-items:center;gap:10px}
+.series strong {font-size:18px;font-weight:640;margin-right:auto}
+.series svg {color:var(--accent)}
+.series p,.series-intro p {margin-top:8px;font-size:15px}
+.series+.topic-list {margin-top:22px}
+.series+.library {margin-top:38px}
+.series-intro {margin:16px 0 32px}
 .year+.year {margin-top:50px}
+.year .post-row {display:flow-root}
+.archive-cover {float:left;width:168px;height:96px;margin:0 20px 4px 0;object-fit:cover;border:1px solid var(--rule);border-radius:9px}
 .year h2,.library h2 {margin-bottom:24px}
 .library {display:grid;grid-template-columns:210px 1fr;gap:54px}
 .topic-list {display:flex;flex-wrap:wrap;gap:12px}
@@ -188,6 +206,7 @@ kbd {font:500 12px Inter;color:var(--muted)}
  h2 {font-size:21px}
  .section-head {margin-bottom:19px}
  .projects {grid-template-columns:1fr;gap:14px}
+ .series {grid-template-columns:1fr;gap:14px}
  .projects>a {padding:19px}
  .post-heading {align-items:start;flex-direction:column;gap:5px}
  .post-heading h3,h3 {font-size:18px}
@@ -202,6 +221,9 @@ kbd {font:500 12px Inter;color:var(--muted)}
  .prose {font-size:16px}
  .top {bottom:12px;right:10px}
  .readtools {margin-bottom:22px}
+}
+@media(max-width:640px) {
+ .archive-cover {float:none;display:block;width:100%;height:auto;margin:0 0 12px}
 }
 @media(max-width:600px) {
  .hero {position:relative;display:block;padding-top:36px}

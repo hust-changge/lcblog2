@@ -1,5 +1,6 @@
 <script setup>
-import { error, loading, loadPosts, posts } from '../utils/library'
+import { useLibrary } from '../utils/library'
+const { error, loading, loadPosts, posts } = useLibrary()
 </script>
 <template>
   <p v-if="loading" role="status">正在加载文章…</p>

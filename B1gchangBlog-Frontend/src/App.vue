@@ -2,15 +2,17 @@
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Moon, Sun, Search, Menu, X, ChevronDown, ArrowUp, Rss } from 'lucide-vue-next'
+import { mediaUrl } from './utils/media.mjs'
 import { setTheme } from './utils/theme'
-import { loadPosts } from './utils/library'
+import { useLibrary } from './utils/library'
 import { trackSiteVisit } from './api'
 import SearchBox from './components/SearchBox.vue'
+const { loadPosts, loading } = useLibrary()
 
 const tabs = [['/', '首页'], ['/archive', '文章'], ['/topics', '专栏'], ['/projects', '项目'], ['/about', '关于']]
 const more = [['/talks','说说'],['/albums','相册'],['/links','友链'],['/comments','留言'],['/logs','更新日志']]
 const route = useRoute()
-const theme = ref(document.documentElement.dataset.theme)
+const theme = ref(import.meta.env.SSR ? 'light' : document.documentElement.dataset.theme)
 const mobile = ref(false)
 const dropdown = ref(false)
 const search = ref(null)
@@ -25,13 +27,13 @@ function shortcut(event) {
   if (event.key === 'Escape') close()
 }
 function outside(event) {
-  if (!header.value?.contains(event.target)) close()
+  if (!event.composedPath().includes(header.value)) close()
 }
 function scroll() { topVisible.value = window.scrollY > 500 }
 function toTop() { window.scrollTo(0,0) }
 watch(() => route.fullPath, close)
 onMounted(() => {
-  loadPosts()
+  if (loading.value) loadPosts()
   window.addEventListener('keydown',shortcut)
   document.addEventListener('click',outside)
   window.addEventListener('scroll',scroll,{passive:true})
@@ -54,9 +56,9 @@ onUnmounted(() => {
   <a href="#main" class="skip">跳到正文</a>
   <header class="header" ref="header">
     <div class="wrap bar">
-      <RouterLink class="brand" to="/" @click="close"><img src="/avatar.svg?v=2" width="32" height="32" alt="">BigChang</RouterLink>
+      <RouterLink class="brand" to="/" @click="close"><img :src="mediaUrl('/avatar.svg?v=2')" width="32" height="32" alt="">BigChang</RouterLink>
       <nav :class="{ expanded:mobile }" aria-label="主导航">
-        <RouterLink v-for="[to,label] in tabs" :key="to" :to="to" @click="close" :class="{active:route.path === to || (to === '/archive' && route.path.startsWith('/posts/'))}">{{ label }}</RouterLink>
+        <RouterLink v-for="[to,label] in tabs" :key="to" :to="to" @click="close" :class="{active:route.path === to || (to === '/topics' && !!route.params.slug) || (to === '/archive' && route.path.startsWith('/posts/'))}">{{ label }}</RouterLink>
         <div class="more">
           <button @click="dropdown=!dropdown" :aria-expanded="dropdown" :class="{active:more.some(([p])=>route.path.startsWith(p))}">更多<ChevronDown :size="14"/></button>
           <div class="drop" v-show="dropdown || mobile">
