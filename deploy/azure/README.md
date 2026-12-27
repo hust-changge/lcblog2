@@ -52,7 +52,7 @@ Azure 前台由 Caddy 和 `bigchang-render.service`（Node 24）提供。Caddy �
 1. 在仓库根目录运行 `node --test tests/*.cjs tests/reader.mjs tests/series.mjs`。在前台目录运行 `npm ci` 和 `npm run build:ssr`，将 dist、dist-ssr 一起打包，上传后核对 SHA-256。单独运行 `npm run build` 仍支持原有静态部署。
 2. 先备份线上 Caddy 配置、前台文件、边缘资源与原版本指针到仅 root 可读的 /var/backups 子目录，核对线上独有配置。把新版本放到 /opt/blog/render/releases/提交号。将 dist/assets 下的新哈希文件同时加入 /srv/blog/www/assets 和 /srv/blog/edge/assets，检查重名文件内容，保留历史资源。将 dist/bigchang-card.png 放到 /srv/blog/www。保留原首页、XML 软链接与 admin。
 3. 首次安装时将可信 Node 24 可执行文件放到 /opt/blog/render/node，服务文件放到 /etc/systemd/system/，执行 `systemctl daemon-reload`。将 /opt/blog/render/current 软链接原子切换至新目录，启动或重启 bigchang-render。服务默认使用已配置跨域访问的 assets.lcaiywh.xyz/blog 和本机回退，未部署该 CDN 时将 BLOG_CDN 设为 0。
-4. 先检查本机 18083 上的首页、文章、XML 和 404。首次切换时安装 /etc/caddy/reader.caddy，在现有 (blog) 中仅将最后一条 SPA 回退替换为 `import /etc/caddy/reader.caddy`，保留其他线上配置。用 `caddy validate --config /etc/caddy/Caddyfile` 校验后 reload Caddy。通过后启用 bigchang-render 开机启动。
+4. 先检查本机 18083 上的首页、文章、XML 和 404。首次切换时安装 /etc/caddy/reader.caddy，在现有 (blog) 中删除最后的 SPA 回退，在 `handle_path /api/*` 前加入 `import /etc/caddy/reader.caddy`，保留其他线上配置。用 caddy adapt 检查两条公开文章接口排在通用 API 之前。用 `caddy validate --config /etc/caddy/Caddyfile` 校验后 reload Caddy。通过后启用 bigchang-render 开机启动。
 5. 在仓库根目录运行 `node tests/public-pages.mjs https://lcaiywh.xyz`，并检查手机菜单、评论、归档、游戏入口、媒体与后台。模拟本地同源网关时可改传本地基址和 `--live-images`，只使用正式域名检查 /media/。
 6. 需要回滚时，恢复上一个 current 指针并重启 bigchang-render。若回退至原静态站，先确认 Caddy 自发布后没有其他改动，恢复已备份配置并校验、reload，再停用 bigchang-render。旧静态首页和定时 XML 仍在原路径。无需改动数据库、后端 JAR 或后台。
 

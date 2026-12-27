@@ -1,6 +1,7 @@
 (blog) {
 	encode gzip
 	root * /srv/blog/www
+	import /etc/caddy/reader.caddy
 	handle_path /api/* {
 		reverse_proxy 127.0.0.1:18080
 	}
@@ -30,7 +31,6 @@
 		try_files {path} /admin/index.html
 		file_server
 	}
-	import /etc/caddy/reader.caddy
 }
 lcaiywh.xyz {
 	import blog

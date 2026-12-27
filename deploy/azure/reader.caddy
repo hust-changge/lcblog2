@@ -1,4 +1,4 @@
-# Import inside (blog), replacing only the final SPA fallback.
+# Import before handle_path /api/* inside (blog). Remove the old SPA fallback.
 handle /api/post/list {
 	reverse_proxy 127.0.0.1:18083
 }
